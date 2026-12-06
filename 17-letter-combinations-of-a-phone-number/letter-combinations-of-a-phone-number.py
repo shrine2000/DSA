@@ -5,7 +5,6 @@ class Solution:
             return []
 
         result = []
-
         char_map = {
             "2": "abc",
             "3": "def",
