@@ -8,14 +8,15 @@ class Solution:
     def kthSmallest(self, root: TreeNode | None, k: int) -> int:
         self.count = 0
         self.answer = 0
-
-        def inorder(node):
+        def dfs(node):
             if not node:
-                return 
-            inorder(node.left)
+                return 0
+            dfs(node.left)
             self.count += 1
             if self.count == k:
                 self.answer = node.val
-            inorder(node.right)
-        inorder(root)
-        return self.answer
+                return
+            dfs(node.right)
+        dfs(root)
+        return self.answer 
+   
