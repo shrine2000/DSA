@@ -1,11 +1,14 @@
 class Solution:
     def subarraySum(self, nums: List[int], k: int) -> int:
-        count = {0:1}
-
-        res = 0
-        s = 0
+        prefix=0
+        tracker = {0:1}
+        counts = 0
+        #  prefix [j - 1] = k + prefix[i]
         for num in nums:
-            s += num
-            res += count.get(s - k, 0)
-            count[s] = count.get(s, 0) + 1
-        return res
+            prefix+=num
+            counts += tracker.get(prefix-k, 0)
+            tracker[prefix] = tracker.get(prefix,0) + 1
+        return counts  
+
+
+
