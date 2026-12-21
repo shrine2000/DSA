@@ -1,16 +1,22 @@
 class Solution:
-    def coinChange(self, coins: List[int], amount: int) -> int:
-        n = len(coins)
-        dp = [[float("inf")] * (amount + 1) for _ in range(n + 1)]
+    def coinChange(self, coins: list[int], amount: int) -> int:
+        # self.count = 0
+        N = len(coins)
+        
+        @cache
+        def dfs(idx, remaining):
 
-        for i in range(n + 1):
-            dp[i][0] = 0
+            if remaining == 0:
+                # self.count+=1
+                return 0
 
-        for i in range(1, n + 1):
-            coin = coins[i - 1]
-            for a in range(1, amount + 1):
-                dp[i][a] = dp[i - 1][a]
-                if a >= coin:
-                    dp[i][a] = min(dp[i][a], 1 + dp[i][a - coin])
-        ans = dp[n][amount]
-        return -1 if ans == float("inf") else ans
+            if idx < 0 or remaining < 0:
+                return float("inf")
+
+            pick = 1 + dfs(idx, remaining - coins[idx])
+            not_pick = dfs(idx - 1, remaining)
+
+            return min(pick, not_pick)
+
+        count = dfs(N - 1, amount)
+        return count if count != float("inf") else -1
