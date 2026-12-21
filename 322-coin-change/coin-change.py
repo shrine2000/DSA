@@ -3,20 +3,23 @@ class Solution:
         # self.count = 0
         N = len(coins)
         
-        @cache
-        def dfs(idx, remaining):
+        INF =float('inf')
 
-            if remaining == 0:
-                # self.count+=1
-                return 0
+        dp=[[INF] * (amount + 1) for _ in range(N+1)]
 
-            if idx < 0 or remaining < 0:
-                return float("inf")
+        for i in range(N + 1):
+            dp[i][0] = 0
 
-            pick = 1 + dfs(idx, remaining - coins[idx])
-            not_pick = dfs(idx - 1, remaining)
-
-            return min(pick, not_pick)
-
-        count = dfs(N - 1, amount)
-        return count if count != float("inf") else -1
+        
+        for i in range(1, N+1):
+            coin = coins[i-1]
+            for rem in range(1, amount + 1):
+                not_pick = dp[i - 1][rem]
+                pick = INF
+                if rem >= coin:
+                    pick = 1 + dp[i][rem - coin]
+                dp[i][rem] = min(pick, not_pick)
+        
+        if dp[N][amount] == INF:
+            return -1
+        return dp[N][amount]
