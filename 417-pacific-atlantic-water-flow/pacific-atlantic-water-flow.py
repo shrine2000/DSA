@@ -1,30 +1,30 @@
 class Solution:
     def pacificAtlantic(self, heights: list[list[int]]) -> list[list[int]]:
         if not heights or not heights[0]:
-            return []
-        R, C = len(heights), len(heights[0])
-        directions = [(0, 1), (1, 0), (-1, 0), (0, -1)]
+            return [[]]
 
-        def bfs(starts):
-            visited = set(starts)
-            queue = deque(starts)
+        M, N = len(heights), len(heights[0])
+
+        def bfs(start):
+            visited = set(start)
+            queue = deque(visited)
             while queue:
-                x, y = queue.popleft()
-                for dx, dy in directions:
-                    nx, ny = dx + x, dy + y
+                current = queue.popleft()
+                for dr, dc in ((1, 0), (0, 1), (-1, 0), (0, -1)):
+                    nr, nc = dr + current[0], dc + current[1]
                     if (
-                        0 <= nx < R
-                        and 0 <= ny < C
-                        and (nx, ny) not in visited
-                        and heights[nx][ny] >= heights[x][y]
+                        0 <= nr < M
+                        and 0 <= nc < N
+                        and (nr, nc) not in visited
+                        and heights[current[0]][current[1]] <= heights[nr][nc]
                     ):
-                        queue.append((nx, ny))
-                        visited.add((nx, ny))
+                        queue.append((nr, nc))
+                        visited.add((nr, nc))
             return visited
 
-        pacific = [(i, 0) for i in range(R)] + [(0, j) for j in range(C)]
-        atlantic = [(i, C - 1) for i in range(R)] + [(R - 1, j) for j in range(C)]
+        pacific = [(0, j) for j in range(N)] + [(i, 0) for i in range(M)]
+        atlantic = [(M - 1, j) for j in range(N)] + [(i, N - 1) for i in range(M)]
+        pacific = bfs(pacific)
+        atlantic = bfs(atlantic)
 
-        pacific_ocean = bfs(pacific)
-        atlantic_ocean = bfs(atlantic)
-        return list(pacific_ocean & atlantic_ocean)
+        return [list(cell) for cell in pacific & atlantic]
