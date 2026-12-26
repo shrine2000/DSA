@@ -1,21 +1,23 @@
 class Solution:
     def findTargetSumWays(self, nums: list[int], target: int) -> int:
-        n = len(nums)
-        total = sum(nums)
-        if abs(target) > sum(nums):
+        N = len(nums)
+        total_sum = sum(nums)
+        if abs(target) > abs(total_sum):
             return 0
 
-        off =total
-        size = 2 * total + 1
-        dp = [[0] * size for _ in range(n + 1)]
-        dp[0][off] = 1
+        
+        if (total_sum + target) % 2 != 0:
+            return 0
 
-        for i in range(1, n + 1):
-            for j in range(size):
-                if j - nums[i - 1] >= 0:
+
+        S = (total_sum + target) // 2
+
+        dp = [[0] * (S + 1) for _ in range(N + 1)]
+        dp[0][0] = 1
+
+        for i in range(1, N + 1):
+            for j in range(S + 1):
+                dp[i][j] = dp[i - 1][j]
+                if j >= nums[i - 1]:
                     dp[i][j] += dp[i - 1][j - nums[i - 1]]
-                if j + nums[i - 1] < size:
-                    dp[i][j] += dp[i - 1][j + nums[i - 1]]
-        return dp[n][target + off]
-
-                
+        return dp[N][S]
