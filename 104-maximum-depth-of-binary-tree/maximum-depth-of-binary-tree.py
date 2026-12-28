@@ -6,14 +6,15 @@
 #         self.right = right
 class Solution:
     def maxDepth(self, root: TreeNode | None) -> int:
-        
+        if not root:
+            return 0
 
         def height(node):
             if not node:
                 return 0
 
-            left = height(node.left) if node.left else 0
-            right = height(node.right) if node.right else 0
+            left = height(node.left)
+            right = height(node.right)
+            return 1 + max(left, right)
 
-            return 1+ max(left, right)
         return height(root)
