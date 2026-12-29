@@ -7,16 +7,16 @@
 class Solution:
     def kthSmallest(self, root: TreeNode | None, k: int) -> int:
         self.count = 0
-        self.answer = 0
-        def dfs(node):
+        self.answer = 0 
+        
+        def check(node):
             if not node:
-                return 0
-            dfs(node.left)
+                return None
+            check(node.left)
             self.count += 1
             if self.count == k:
                 self.answer = node.val
-                return
-            dfs(node.right)
-        dfs(root)
-        return self.answer 
-   
+                return 
+            return check(node.right)
+        check(root)
+        return self.answer
